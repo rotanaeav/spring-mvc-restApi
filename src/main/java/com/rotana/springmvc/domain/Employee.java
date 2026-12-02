@@ -28,6 +28,7 @@ public class Employee {
     private BigDecimal salary;
     private LocalDate hireDate;
     private Boolean isActive;
+    private String profileUrl;
     // define relationship :
 
     @ManyToOne

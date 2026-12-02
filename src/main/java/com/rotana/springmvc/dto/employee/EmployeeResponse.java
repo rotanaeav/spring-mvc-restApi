@@ -13,6 +13,7 @@ public record EmployeeResponse(
         BigDecimal salary,
         LocalDate hireDate,
         Boolean isActive,
+        String profileUrl,
         DepartmentResponse department
         ) {
 }

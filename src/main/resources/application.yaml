@@ -15,3 +15,8 @@ spring:
         format_sql: true
 server:
   port: 8181
+
+media:
+  location: ./uploads
+  client-url: /media
+  base-url: http://localhost:${server.port}

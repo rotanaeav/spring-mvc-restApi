@@ -26,6 +26,7 @@ public record CreateEmployeeRequest(
 
 //        @NotBlank (message = "Department can't blank")
         @NotNull(message = "Department can't Nullable")
-        UUID departmentId
+        UUID departmentId,
+        String profileUrl
 ) {
 }

@@ -21,6 +21,7 @@ public record UpdateEmployeeRequest(
         LocalDate hireDate,
 
         Boolean isActive,
-        UUID departmentId
+        UUID departmentId,
+        String profileUrl
 ) {
 }
