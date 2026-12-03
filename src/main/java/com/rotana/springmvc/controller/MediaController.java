@@ -1,17 +1,18 @@
 package com.rotana.springmvc.controller;
 
 import com.rotana.springmvc.dto.media.MediaResponse;
+import com.rotana.springmvc.dto.media.UpdateMediaRequest;
 import com.rotana.springmvc.service.MediaService;
+import com.rotana.springmvc.utils.PageResponse;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springdoc.core.annotations.ParameterObject;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestPart;
-import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
@@ -34,8 +35,28 @@ public class MediaController {
         return mediaService.uploadMultiple(files);
     }
 
-    @GetMapping("/{name}")
-    public MediaResponse getMediaByName(@PathVariable String name) {
-        return mediaService.getMediaByName(name);
+    @GetMapping
+    public PageResponse<MediaResponse> getAll(
+            @ParameterObject
+            @PageableDefault(page = 0, size = 5, sort = "id", direction = Sort.Direction.ASC)
+            Pageable pageable) {
+        return mediaService.getAll(pageable);
+    }
+
+    @GetMapping("/{id}")
+    public MediaResponse getById(@PathVariable Long id) {
+        return mediaService.getById(id);
+    }
+
+    @PatchMapping("/{id}")
+    public MediaResponse update(@PathVariable Long id,
+                                @Valid @RequestBody UpdateMediaRequest request) {
+        return mediaService.update(id, request);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+        mediaService.delete(id);
     }
 }
