@@ -1,10 +1,15 @@
 spring:
   application:
     name: spring-mvc
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:9999/realms/fullstack
   datasource:
-    url: jdbc:postgresql://localhost:5432/spring_mvc
-    username: postgres
-    password: 9903
+    url: jdbc:postgresql://localhost:7777/${SPRING_DB_NAME:spring_db}
+    username: ${SPRING_DB_USER:rotana-fs}
+    password: ${SPRING_DB_PASSWORD}
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
