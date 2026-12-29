@@ -7,8 +7,8 @@ spring:
         jwt:
           issuer-uri: http://localhost:9999/realms/fullstack
   datasource:
-    url: jdbc:postgresql://localhost:7777/${SPRING_DB_NAME:spring_db}
-    username: ${SPRING_DB_USER:rotana-fs}
+    url: jdbc:postgresql://localhost:7777/${SPRING_DB_NAME}
+    username: ${SPRING_DB_USER}
     password: ${SPRING_DB_PASSWORD}
     driver-class-name: org.postgresql.Driver
   jpa:

@@ -51,7 +51,10 @@ public class SecurityConfig {
                 jwt.jwtAuthenticationConverter(jwtAuthenticationConverter())));
 
         http.authorizeHttpRequests(req -> req
-                .requestMatchers("/swagger-ui/**", "/v3/api-docs/**").permitAll()
+                .requestMatchers(
+                        "/swagger-ui.html",
+                        "/swagger-ui/**",
+                        "/v3/api-docs/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/v1/employees").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/v1/departments").hasRole("ADMIN")
                 .anyRequest().authenticated());

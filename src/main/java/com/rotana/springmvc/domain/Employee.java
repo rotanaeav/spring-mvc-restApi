@@ -1,5 +1,6 @@
 package com.rotana.springmvc.domain;
 
+import com.rotana.springmvc.domain.audit.Auditable;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -14,7 +15,7 @@ import java.util.UUID;
 //@ToString
 @Entity
 @Table(name = "employees")
-public class Employee {
+public class Employee extends Auditable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
